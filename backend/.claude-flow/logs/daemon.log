@@ -16,3 +16,4 @@
 [2026-12-10T23:16:42.967Z] [INFO] Worker backup deferred: Memory too low: 1.0% free
 [2026-12-10T23:18:42.968Z] [INFO] Worker harness deferred: Memory too low: 1.9% free
 [2026-12-10T23:18:42.969Z] [INFO] Worker audit deferred: Memory too low: 1.9% free
+[2026-12-10T23:21:42.971Z] [INFO] Worker map deferred: Memory too low: 3.9% free

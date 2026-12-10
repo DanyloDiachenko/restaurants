@@ -6,6 +6,8 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
+import { StaffModule } from './staff/staff.module.js';
+import { ShiftsModule } from './shifts/shifts.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
 import { User } from './entities/user.entity.js';
@@ -52,6 +54,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'backend',
     }),
     AuthModule,
+    StaffModule,
+    ShiftsModule,
   ],
   controllers: [AppController],
   providers: [
