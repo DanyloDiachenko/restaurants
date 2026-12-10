@@ -1,0 +1,16 @@
+[2026-12-10T23:06:42.961Z] [INFO] AI workers disabled (default) - all workers run local-only. Enable with `daemon start --headless`, daemon.aiWorkers.enabled=true, or RUFLO_DAEMON_AI_WORKERS=1 (#2661)
+[2026-12-10T23:06:42.962Z] [INFO] Scheduled map (interval: 900s, first run in 0s)
+[2026-12-10T23:06:42.962Z] [INFO] Scheduled audit (interval: 600s, first run in 120s)
+[2026-12-10T23:06:42.962Z] [INFO] Scheduled optimize (interval: 900s, first run in 240s)
+[2026-12-10T23:06:42.962Z] [INFO] Scheduled consolidate (interval: 1800s, first run in 360s)
+[2026-12-10T23:06:42.962Z] [INFO] Scheduled testgaps (interval: 1200s, first run in 480s)
+[2026-12-10T23:06:42.962Z] [INFO] Scheduled backup (interval: 86400s, first run in 600s)
+[2026-12-10T23:06:42.962Z] [INFO] Scheduled harness (interval: 21600s, first run in 720s)
+[2026-12-10T23:06:42.962Z] [INFO] Lifecycle monitor active (workspace-removal, ttl=43200s)
+[2026-12-10T23:06:42.963Z] [INFO] Daemon started (PID: 6905, CPUs: 12, workers: 7, maxCpuLoad: 9.600000000000001, minFreeMemoryPercent: 5%)
+[2026-12-10T23:06:42.963Z] [INFO] Worker map deferred: CPU load too high: 15.78
+[2026-12-10T23:08:42.965Z] [INFO] Worker audit deferred: CPU load too high: 9.79
+[2026-12-10T23:10:42.967Z] [INFO] Worker optimize deferred: Memory too low: 2.6% free
+[2026-12-10T23:12:42.966Z] [INFO] Worker consolidate deferred: Memory too low: 0.4% free
+[2026-12-10T23:14:42.967Z] [INFO] Worker testgaps deferred: Memory too low: 0.8% free
+[2026-12-10T23:16:42.967Z] [INFO] Worker backup deferred: Memory too low: 1.0% free
