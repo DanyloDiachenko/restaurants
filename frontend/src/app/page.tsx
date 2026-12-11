@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { UtensilsCrossed, ArrowRight } from 'lucide-react';
+import Link from "next/link";
+import { UtensilsCrossed, ArrowRight } from "lucide-react";
 
 export default function WelcomePage() {
   return (
@@ -12,7 +12,8 @@ export default function WelcomePage() {
         </div>
         <h1 className="text-4xl font-bold text-gray-900 mb-3">RestaurantOS</h1>
         <p className="text-lg text-gray-500 mb-8">
-          Система управління мережею ресторанів. POS, склад, аналітика, персонал — все в одному місці.
+          Система управління мережею ресторанів. POS, склад, аналітика, персонал
+          — все в одному місці.
         </p>
         <Link
           href="/login"
@@ -22,7 +23,7 @@ export default function WelcomePage() {
         </Link>
       </div>
       <footer className="absolute bottom-6 text-sm text-gray-400">
-        &copy; 2025 RestaurantOS. Курсова робота — ІП-43 Дяченко Данило
+        &copy; 2026 RestaurantOS. Курсова робота — ІП-44 Дяченко Данило
       </footer>
     </div>
   );

@@ -51,6 +51,12 @@ export class ChecksController {
     return this.checksService.payCheck(id, dto);
   }
 
+  @Delete(':id')
+  @Roles(UserRole.MANAGER)
+  cancelCheck(@Param('id', ParseUUIDPipe) id: string) {
+    return this.checksService.cancelCheck(id);
+  }
+
   @Get('my')
   myChecks(
     @CurrentUser('id') waiterId: string,

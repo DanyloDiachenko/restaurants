@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import api from '@/lib/api';
 import { useAuth } from '@/store/auth';
 import toast from 'react-hot-toast';
-import { Plus, CreditCard, Banknote, Trash2, AlertTriangle } from 'lucide-react';
+import { Plus, CreditCard, Banknote, Trash2, AlertTriangle, XCircle } from 'lucide-react';
 
 interface Table { id: string; number: number; capacity: number; status: string }
 interface Dish { id: string; name: string; price: string; status: string; category: { name: string } }
@@ -64,6 +64,18 @@ export default function POSPage() {
     try {
       await api.post(`/checks/${activeCheck.id}/pay`, { paymentMethod: method });
       toast.success('Оплачено!');
+      setActiveCheck(null);
+      load();
+    } catch (err: unknown) {
+      toast.error((err as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Помилка');
+    }
+  };
+
+  const cancelCheck = async (checkId: string) => {
+    if (!confirm('Скасувати цей чек? Усі позиції буде видалено.')) return;
+    try {
+      await api.delete(`/checks/${checkId}`);
+      toast.success('Чек скасовано');
       setActiveCheck(null);
       load();
     } catch (err: unknown) {
@@ -148,9 +160,16 @@ export default function POSPage() {
                 <p className="text-sm text-gray-500">Статус: {activeCheck.status === 'open' ? 'Відкритий' : 'Оплачений'}</p>
               </div>
               {activeCheck.status === 'open' && (
-                <button onClick={() => setShowAddItems(true)} className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
-                  <Plus size={16} /> Додати страви
-                </button>
+                <div className="flex gap-2">
+                  {isManager && (
+                    <button onClick={() => cancelCheck(activeCheck.id)} className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700">
+                      <XCircle size={16} /> Скасувати чек
+                    </button>
+                  )}
+                  <button onClick={() => setShowAddItems(true)} className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+                    <Plus size={16} /> Додати страви
+                  </button>
+                </div>
               )}
             </div>
 

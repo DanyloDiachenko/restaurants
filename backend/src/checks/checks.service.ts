@@ -165,6 +165,20 @@ export class ChecksService {
     return this.findOne(checkId);
   }
 
+  async cancelCheck(checkId: string) {
+    const check = await this.checksRepo.findOneBy({ id: checkId });
+    if (!check) throw new NotFoundException('Check not found');
+    if (check.status !== CheckStatus.OPEN) {
+      throw new BadRequestException('Only open checks can be cancelled');
+    }
+
+    await this.checkItemsRepo.delete({ checkId });
+    await this.checksRepo.delete(checkId);
+    await this.tablesRepo.update(check.tableId, { status: TableStatus.FREE });
+
+    return { cancelled: true };
+  }
+
   async findOne(id: string) {
     const check = await this.checksRepo.findOne({
       where: { id },
