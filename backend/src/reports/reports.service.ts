@@ -7,6 +7,12 @@ import { Dish } from '../entities/dish.entity.js';
 import { Shift } from '../entities/shift.entity.js';
 import { StockMovement } from '../entities/stock-movement.entity.js';
 import { DataSource } from 'typeorm';
+import PDFDocument from 'pdfkit';
+import { existsSync } from 'fs';
+
+const CYRILLIC_FONT = '/System/Library/Fonts/Supplemental/Arial.ttf';
+const CYRILLIC_FONT_BOLD = '/System/Library/Fonts/Supplemental/Arial Bold.ttf';
+const HAS_CYRILLIC = existsSync(CYRILLIC_FONT);
 
 @Injectable()
 export class ReportsService {
@@ -190,5 +196,126 @@ export class ReportsService {
         `"${r.name}",${r.unit},${r.stock},${r.min_threshold},${r.price_per_unit},"${r.supplier || ''}"`,
     );
     return [header, ...rows].join('\n');
+  }
+
+  async exportRevenuePdf(from?: string, to?: string): Promise<Buffer> {
+    const revenue = await this.revenueReport(from, to);
+    const checks = await this.getChecksForExport(from, to);
+
+    return new Promise((resolve) => {
+      const doc = new PDFDocument({ margin: 40, size: 'A4' });
+      const chunks: Buffer[] = [];
+      doc.on('data', (c: Buffer) => chunks.push(c));
+      doc.on('end', () => resolve(Buffer.concat(chunks)));
+
+      if (HAS_CYRILLIC) {
+        doc.registerFont('Main', CYRILLIC_FONT);
+        doc.registerFont('Main-Bold', CYRILLIC_FONT_BOLD);
+        doc.font('Main-Bold');
+      }
+
+      doc.fontSize(18).text('Звіт по виручці', { align: 'center' });
+      if (HAS_CYRILLIC) doc.font('Main');
+      doc.moveDown(0.5);
+      if (from || to) doc.fontSize(10).text(`Період: ${from || '...'} — ${to || '...'}`, { align: 'center' });
+      doc.moveDown();
+
+      doc.fontSize(12);
+      doc.text(`Загальна виручка: ${parseFloat(String(revenue.totalRevenue)).toFixed(2)} грн`);
+      doc.text(`Кількість чеків: ${revenue.totalChecks}`);
+      doc.text(`Середній чек: ${parseFloat(String(revenue.avgCheck)).toFixed(2)} грн`);
+      doc.moveDown();
+
+      if (checks.length > 0) {
+        doc.fontSize(10);
+        const colX = [40, 100, 200, 320, 420];
+        if (HAS_CYRILLIC) doc.font('Main-Bold'); else doc.font('Helvetica-Bold');
+        doc.text('ID', colX[0], doc.y);
+        doc.text('Стіл', colX[1], doc.y - 12);
+        doc.text('Офіціант', colX[2], doc.y - 12);
+        doc.text('Сума', colX[3], doc.y - 12);
+        doc.text('Оплата', colX[4], doc.y - 12);
+        if (HAS_CYRILLIC) doc.font('Main'); else doc.font('Helvetica');
+        doc.moveDown(0.5);
+
+        for (const c of checks.slice(0, 50)) {
+          if (doc.y > 750) { doc.addPage(); }
+          doc.text(String(c.id), colX[0], doc.y);
+          doc.text(String(c.table_number), colX[1], doc.y - 12);
+          doc.text(c.waiter, colX[2], doc.y - 12);
+          doc.text(parseFloat(String(c.total)).toFixed(2), colX[3], doc.y - 12);
+          doc.text(c.payment_method || '-', colX[4], doc.y - 12);
+          doc.moveDown(0.3);
+        }
+      }
+
+      doc.end();
+    });
+  }
+
+  async exportInventoryPdf(): Promise<Buffer> {
+    const inv = await this.inventoryValueReport();
+
+    return new Promise((resolve) => {
+      const doc = new PDFDocument({ margin: 40, size: 'A4' });
+      const chunks: Buffer[] = [];
+      doc.on('data', (c: Buffer) => chunks.push(c));
+      doc.on('end', () => resolve(Buffer.concat(chunks)));
+
+      if (HAS_CYRILLIC) {
+        doc.registerFont('Main', CYRILLIC_FONT);
+        doc.registerFont('Main-Bold', CYRILLIC_FONT_BOLD);
+        doc.font('Main-Bold');
+      }
+
+      doc.fontSize(18).text('Звіт по залишках на складі', { align: 'center' });
+      if (HAS_CYRILLIC) doc.font('Main');
+      doc.moveDown();
+      doc.fontSize(12).text(`Загальна вартість: ${parseFloat(String(inv.totalValue)).toFixed(2)} грн`);
+      doc.moveDown();
+
+      doc.fontSize(10);
+      const colX = [40, 200, 300, 400];
+      if (HAS_CYRILLIC) doc.font('Main-Bold'); else doc.font('Helvetica-Bold');
+      doc.text('Інгредієнт', colX[0], doc.y);
+      doc.text('Залишок', colX[1], doc.y - 12);
+      doc.text('Ціна/од', colX[2], doc.y - 12);
+      doc.text('Вартість', colX[3], doc.y - 12);
+      if (HAS_CYRILLIC) doc.font('Main'); else doc.font('Helvetica');
+      doc.moveDown(0.5);
+
+      for (const item of inv.items) {
+        if (doc.y > 750) doc.addPage();
+        doc.text(item.name, colX[0], doc.y);
+        doc.text(parseFloat(String(item.stock)).toFixed(2), colX[1], doc.y - 12);
+        doc.text(parseFloat(String(item.price_per_unit)).toFixed(2), colX[2], doc.y - 12);
+        doc.text(parseFloat(String(item.value)).toFixed(2), colX[3], doc.y - 12);
+        doc.moveDown(0.3);
+      }
+
+      doc.end();
+    });
+  }
+
+  private async getChecksForExport(from?: string, to?: string) {
+    const qb = this.checksRepo
+      .createQueryBuilder('c')
+      .innerJoin('c.waiter', 'w')
+      .innerJoin('c.table', 't')
+      .where('c.status = :status', { status: CheckStatus.PAID });
+
+    if (from) qb.andWhere('c.closedAt >= :from', { from });
+    if (to) qb.andWhere('c.closedAt <= :to', { to });
+
+    return qb
+      .select([
+        'c.id as id',
+        't.number as table_number',
+        'w.name as waiter',
+        'c.total as total',
+        'c."paymentMethod" as payment_method',
+      ])
+      .orderBy('c."closedAt"', 'DESC')
+      .getRawMany();
   }
 }

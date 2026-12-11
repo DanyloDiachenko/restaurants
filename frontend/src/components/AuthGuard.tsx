@@ -14,7 +14,8 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
   }, [hydrate]);
 
   useEffect(() => {
-    if (!loading && !user && pathname !== '/login') {
+    const publicPaths = ['/', '/login', '/forgot-password', '/reset-password'];
+    if (!loading && !user && !publicPaths.includes(pathname)) {
       router.push('/login');
     }
     if (!loading && user && pathname === '/login') {

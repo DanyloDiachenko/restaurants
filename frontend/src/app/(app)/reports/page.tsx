@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import api from '@/lib/api';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
-import { Download } from 'lucide-react';
+import { Download, FileText } from 'lucide-react';
 
 interface RevenueData { totalRevenue: number; totalChecks: number; avgCheck: number; byMethod: { paymentMethod: string; total: number; count: number }[] }
 interface PopularDish { dishName: string; totalQuantity: number; totalRevenue: number }
@@ -13,6 +13,7 @@ interface InvValue { name: string; stock: string; price_per_unit: string; value:
 interface InvReport { totalValue: number; items: InvValue[] }
 
 const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#f97316', '#ec4899'];
+const fmt = (n: number | string) => parseFloat(String(n)).toFixed(2);
 
 export default function ReportsPage() {
   const [tab, setTab] = useState<'revenue' | 'popular' | 'foodcost' | 'staff' | 'inventory'>('revenue');
@@ -40,6 +41,14 @@ export default function ReportsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = `${type}-report.csv`; a.click();
+  };
+
+  const exportPdf = async (type: 'revenue' | 'inventory') => {
+    const { data } = await api.get(`/reports/export/${type}-pdf${params}`, { responseType: 'arraybuffer' });
+    const blob = new Blob([data], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `${type}-report.pdf`; a.click();
   };
 
   const tabs = [
@@ -72,15 +81,18 @@ export default function ReportsPage() {
       {tab === 'revenue' && revenue && (
         <div className="space-y-6">
           <div className="grid grid-cols-3 gap-4">
-            <StatBox label="Загальна виручка" value={`${revenue.totalRevenue} ₴`} />
+            <StatBox label="Загальна виручка" value={`${fmt(revenue.totalRevenue)} ₴`} />
             <StatBox label="Кількість чеків" value={revenue.totalChecks.toString()} />
-            <StatBox label="Середній чек" value={`${revenue.avgCheck} ₴`} />
+            <StatBox label="Середній чек" value={`${fmt(revenue.avgCheck)} ₴`} />
           </div>
           {(revenue.byMethod?.length ?? 0) > 0 && (
             <div className="bg-white rounded-xl border p-5">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="font-semibold">Виручка за методом оплати</h3>
-                <button onClick={() => exportCsv('revenue')} className="flex items-center gap-1 text-sm text-blue-600 hover:underline"><Download size={14} /> CSV</button>
+                <div className="flex gap-3">
+                  <button onClick={() => exportCsv('revenue')} className="flex items-center gap-1 text-sm text-blue-600 hover:underline"><Download size={14} /> CSV</button>
+                  <button onClick={() => exportPdf('revenue')} className="flex items-center gap-1 text-sm text-red-600 hover:underline"><FileText size={14} /> PDF</button>
+                </div>
               </div>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={revenue.byMethod}>
@@ -157,9 +169,9 @@ export default function ReportsPage() {
               {staffPerf.map((s, idx) => (
                 <tr key={idx} className="hover:bg-gray-50">
                   <td className="px-4 py-3 font-medium">{s.waiterName}</td>
-                  <td className="px-4 py-3 text-right">{s.totalRevenue} ₴</td>
+                  <td className="px-4 py-3 text-right">{fmt(s.totalRevenue)} ₴</td>
                   <td className="px-4 py-3 text-right">{s.checksCount}</td>
-                  <td className="px-4 py-3 text-right">{s.avgCheck} ₴</td>
+                  <td className="px-4 py-3 text-right">{fmt(s.avgCheck)} ₴</td>
                 </tr>
               ))}
             </tbody>
@@ -171,8 +183,11 @@ export default function ReportsPage() {
       {tab === 'inventory' && invReport && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <StatBox label="Загальна вартість залишків" value={`${invReport.totalValue} ₴`} />
-            <button onClick={() => exportCsv('inventory')} className="flex items-center gap-1 text-sm text-blue-600 hover:underline"><Download size={14} /> Експорт CSV</button>
+            <StatBox label="Загальна вартість залишків" value={`${fmt(invReport.totalValue)} ₴`} />
+            <div className="flex gap-3">
+              <button onClick={() => exportCsv('inventory')} className="flex items-center gap-1 text-sm text-blue-600 hover:underline"><Download size={14} /> CSV</button>
+              <button onClick={() => exportPdf('inventory')} className="flex items-center gap-1 text-sm text-red-600 hover:underline"><FileText size={14} /> PDF</button>
+            </div>
           </div>
           <div className="bg-white rounded-xl border overflow-hidden">
             <table className="w-full text-sm">
@@ -188,9 +203,9 @@ export default function ReportsPage() {
                 {invReport.items.map((i, idx) => (
                   <tr key={idx} className="hover:bg-gray-50">
                     <td className="px-4 py-3 font-medium">{i.name}</td>
-                    <td className="px-4 py-3 text-right">{i.stock}</td>
-                    <td className="px-4 py-3 text-right">{i.price_per_unit} ₴</td>
-                    <td className="px-4 py-3 text-right font-medium">{i.value} ₴</td>
+                    <td className="px-4 py-3 text-right">{fmt(i.stock)}</td>
+                    <td className="px-4 py-3 text-right">{fmt(i.price_per_unit)} ₴</td>
+                    <td className="px-4 py-3 text-right font-medium">{fmt(i.value)} ₴</td>
                   </tr>
                 ))}
               </tbody>

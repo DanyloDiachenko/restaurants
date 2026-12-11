@@ -53,4 +53,20 @@ export class ReportsController {
     res.setHeader('Content-Disposition', 'attachment; filename=inventory.csv');
     res.send(csv);
   }
+
+  @Get('export/revenue-pdf')
+  async exportRevenuePdf(@Query() q: ReportPeriodDto, @Res() res: Response) {
+    const buffer = await this.reportsService.exportRevenuePdf(q.from, q.to);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename=revenue.pdf');
+    res.send(buffer);
+  }
+
+  @Get('export/inventory-pdf')
+  async exportInventoryPdf(@Res() res: Response) {
+    const buffer = await this.reportsService.exportInventoryPdf();
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename=inventory.pdf');
+    res.send(buffer);
+  }
 }

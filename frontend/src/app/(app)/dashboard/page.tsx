@@ -18,6 +18,8 @@ interface PopularDish {
   totalRevenue: number;
 }
 
+const fmt = (n: number | string) => parseFloat(String(n)).toFixed(2);
+
 export default function DashboardPage() {
   const { user } = useAuth();
   const [revenue, setRevenue] = useState<RevenueData | null>(null);
@@ -67,9 +69,9 @@ export default function DashboardPage() {
       <h1 className="text-2xl font-bold mb-6">Дашборд</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-        <StatCard icon={<DollarSign />} label="Виручка" value={revenue ? `${revenue.totalRevenue} ₴` : '—'} />
+        <StatCard icon={<DollarSign />} label="Виручка" value={revenue ? `${fmt(revenue.totalRevenue)} ₴` : '—'} />
         <StatCard icon={<ShoppingBag />} label="Чеків" value={revenue?.totalChecks?.toString() ?? '—'} />
-        <StatCard icon={<DollarSign />} label="Середній чек" value={revenue ? `${revenue.avgCheck} ₴` : '—'} />
+        <StatCard icon={<DollarSign />} label="Середній чек" value={revenue ? `${fmt(revenue.avgCheck)} ₴` : '—'} />
         <StatCard
           icon={<AlertTriangle />}
           label="Стоп-лист"
@@ -90,7 +92,7 @@ export default function DashboardPage() {
                   <span className="text-sm font-medium">{d.dishName}</span>
                 </div>
                 <div className="text-sm text-gray-500">
-                  {d.totalQuantity} шт · {d.totalRevenue} ₴
+                  {d.totalQuantity} шт · {fmt(d.totalRevenue)} ₴
                 </div>
               </div>
             ))}
