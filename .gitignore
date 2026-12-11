@@ -3,3 +3,11 @@ dist/
 .env
 *.env.local
 .DS_Store
+.claude-flow/
+.claude/
+.next/
+frontend/.claude-flow/
+frontend/.claude/
+frontend/.next/
+backend/.claude-flow/
+backend/.claude/

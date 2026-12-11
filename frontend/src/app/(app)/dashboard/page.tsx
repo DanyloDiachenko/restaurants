@@ -49,8 +49,8 @@ export default function DashboardPage() {
               <AlertTriangle size={18} /> Стоп-лист ({stopList.length})
             </h3>
             <ul className="mt-2 space-y-1">
-              {stopList.map((d) => (
-                <li key={d.name} className="text-red-700 text-sm">• {d.name}</li>
+              {stopList.map((d, idx) => (
+                <li key={idx} className="text-red-700 text-sm">• {d.name}</li>
               ))}
             </ul>
           </div>
@@ -84,7 +84,7 @@ export default function DashboardPage() {
           {popular.length === 0 && <p className="text-gray-400 text-sm">Немає даних</p>}
           <div className="space-y-3">
             {popular.map((d, i) => (
-              <div key={d.dishName} className="flex items-center justify-between">
+              <div key={i} className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-medium text-gray-400 w-6">{i + 1}</span>
                   <span className="text-sm font-medium">{d.dishName}</span>
@@ -101,8 +101,8 @@ export default function DashboardPage() {
           <h2 className="font-semibold mb-4">Низький залишок</h2>
           {lowStock.length === 0 && <p className="text-gray-400 text-sm">Усі запаси в нормі</p>}
           <div className="space-y-3">
-            {lowStock.map((i) => (
-              <div key={i.name} className="flex items-center justify-between">
+            {lowStock.map((i, idx) => (
+              <div key={idx} className="flex items-center justify-between">
                 <span className="text-sm font-medium">{i.name}</span>
                 <span className="text-sm text-red-600 font-medium">
                   {i.currentStock} / {i.minThreshold}

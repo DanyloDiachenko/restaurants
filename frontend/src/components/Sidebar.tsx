@@ -36,7 +36,16 @@ export default function Sidebar() {
     <aside className="w-64 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0">
       <div className="p-4 border-b border-gray-200">
         <h2 className="font-bold text-lg">RestaurantOS</h2>
-        <p className="text-xs text-gray-500 mt-0.5">{user?.name} · {user?.role === 'manager' ? 'Менеджер' : 'Офіціант'}</p>
+        <div className="flex items-center justify-between mt-0.5">
+          <p className="text-xs text-gray-500">{user?.name} · {user?.role === 'manager' ? 'Менеджер' : 'Офіціант'}</p>
+          <button
+            onClick={() => { logout(); window.location.href = '/login'; }}
+            className="text-gray-400 hover:text-red-500 transition"
+            title="Вийти"
+          >
+            <LogOut size={14} />
+          </button>
+        </div>
       </div>
 
       <nav className="flex-1 p-3 space-y-1 overflow-y-auto">

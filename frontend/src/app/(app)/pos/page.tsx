@@ -118,10 +118,10 @@ export default function POSPage() {
           </div>
         </div>
 
-        <div>
+        <div className="flex-1 min-h-0 flex flex-col">
           <h2 className="font-semibold mb-3">Оплачені ({closedChecks.length})</h2>
-          <div className="space-y-2 max-h-48 overflow-y-auto">
-            {closedChecks.slice(0, 10).map((c) => (
+          <div className="space-y-2 flex-1 overflow-y-auto">
+            {closedChecks.map((c) => (
               <div key={c.id} className="p-2 rounded-lg bg-gray-50 text-sm">
                 <div className="flex justify-between">
                   <span>Стіл #{c.table?.number}</span>

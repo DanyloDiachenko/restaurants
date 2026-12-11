@@ -154,8 +154,8 @@ export default function ReportsPage() {
               </tr>
             </thead>
             <tbody className="divide-y">
-              {staffPerf.map((s) => (
-                <tr key={s.waiterName} className="hover:bg-gray-50">
+              {staffPerf.map((s, idx) => (
+                <tr key={idx} className="hover:bg-gray-50">
                   <td className="px-4 py-3 font-medium">{s.waiterName}</td>
                   <td className="px-4 py-3 text-right">{s.totalRevenue} ₴</td>
                   <td className="px-4 py-3 text-right">{s.checksCount}</td>
@@ -185,8 +185,8 @@ export default function ReportsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y">
-                {invReport.items.map((i) => (
-                  <tr key={i.name} className="hover:bg-gray-50">
+                {invReport.items.map((i, idx) => (
+                  <tr key={idx} className="hover:bg-gray-50">
                     <td className="px-4 py-3 font-medium">{i.name}</td>
                     <td className="px-4 py-3 text-right">{i.stock}</td>
                     <td className="px-4 py-3 text-right">{i.price_per_unit} ₴</td>
