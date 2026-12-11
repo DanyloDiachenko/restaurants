@@ -9,6 +9,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../entities/user.entity.js';
 import { InventoryService } from './inventory.service.js';
@@ -20,12 +21,13 @@ import {
   CreateStockMovementDto,
 } from './dto/inventory.dto.js';
 
+@ApiTags('Inventory')
+@ApiBearerAuth()
 @Controller('inventory')
 @Roles(UserRole.MANAGER)
 export class InventoryController {
   constructor(private readonly inventoryService: InventoryService) {}
 
-  // --- Suppliers ---
 
   @Get('suppliers')
   findAllSuppliers() {
@@ -55,7 +57,6 @@ export class InventoryController {
     return this.inventoryService.removeSupplier(id);
   }
 
-  // --- Ingredients ---
 
   @Get('ingredients')
   findAllIngredients() {
@@ -85,7 +86,6 @@ export class InventoryController {
     return this.inventoryService.removeIngredient(id);
   }
 
-  // --- Stock Movements ---
 
   @Post('movements')
   createMovement(@Body() dto: CreateStockMovementDto) {
@@ -97,7 +97,6 @@ export class InventoryController {
     return this.inventoryService.findMovements(ingredientId);
   }
 
-  // --- Notifications ---
 
   @Get('notifications')
   findNotifications(@Query('unreadOnly') unreadOnly?: string) {

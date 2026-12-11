@@ -138,7 +138,6 @@ export class ReportsService {
     return { totalValue: parseFloat(totalValue.toFixed(2)), items: result };
   }
 
-  // --- CSV Export ---
 
   async exportRevenueCsv(from?: string, to?: string) {
     const qb = this.checksRepo

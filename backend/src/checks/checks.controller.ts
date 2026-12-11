@@ -8,6 +8,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../entities/user.entity.js';
@@ -15,6 +16,8 @@ import { CheckStatus } from '../entities/check.entity.js';
 import { ChecksService } from './checks.service.js';
 import { OpenCheckDto, AddItemsDto, PayCheckDto } from './dto/checks.dto.js';
 
+@ApiTags('Checks (POS)')
+@ApiBearerAuth()
 @Controller('checks')
 export class ChecksController {
   constructor(private readonly checksService: ChecksService) {}

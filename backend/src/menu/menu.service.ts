@@ -28,7 +28,6 @@ export class MenuService {
     private readonly ingredientsRepo: Repository<Ingredient>,
   ) {}
 
-  // --- Categories ---
 
   findAllCategories() {
     return this.categoriesRepo.find({ order: { sortOrder: 'ASC', name: 'ASC' } });
@@ -59,7 +58,6 @@ export class MenuService {
     return { deleted: true };
   }
 
-  // --- Dishes ---
 
   findAllDishes(categoryId?: string) {
     const where: Record<string, unknown> = {};
@@ -145,7 +143,6 @@ export class MenuService {
     return { deleted: true };
   }
 
-  // --- Food Cost ---
 
   async recalcFoodCost(dishId: string) {
     const items = await this.recipeItemsRepo.find({

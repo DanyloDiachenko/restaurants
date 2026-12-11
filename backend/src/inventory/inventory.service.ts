@@ -29,7 +29,6 @@ export class InventoryService {
     private readonly notificationsRepo: Repository<Notification>,
   ) {}
 
-  // --- Suppliers ---
 
   findAllSuppliers() {
     return this.suppliersRepo.find({ order: { name: 'ASC' } });
@@ -60,7 +59,6 @@ export class InventoryService {
     return { deleted: true };
   }
 
-  // --- Ingredients ---
 
   findAllIngredients() {
     return this.ingredientsRepo.find({
@@ -110,7 +108,6 @@ export class InventoryService {
     return { deleted: true };
   }
 
-  // --- Stock Movements ---
 
   async createMovement(dto: CreateStockMovementDto) {
     const ingredient = await this.ingredientsRepo.findOneBy({ id: dto.ingredientId });
@@ -150,7 +147,6 @@ export class InventoryService {
     });
   }
 
-  // --- Low Stock Alerts ---
 
   async checkLowStock(ingredientId: string) {
     const ingredient = await this.ingredientsRepo.findOneBy({ id: ingredientId });

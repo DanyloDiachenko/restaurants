@@ -8,6 +8,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../entities/user.entity.js';
@@ -15,6 +16,8 @@ import { PurchaseOrderStatus } from '../entities/purchase-order.entity.js';
 import { PurchasesService } from './purchases.service.js';
 import { CreatePurchaseOrderDto } from './dto/purchases.dto.js';
 
+@ApiTags('Purchases')
+@ApiBearerAuth()
 @Controller('purchases')
 @Roles(UserRole.MANAGER)
 export class PurchasesController {

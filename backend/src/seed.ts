@@ -24,7 +24,6 @@ async function seed() {
   const waiterPin = await bcrypt.hash('1111', 10);
   const waiterPin2 = await bcrypt.hash('2222', 10);
 
-  // Users
   const users = await qr.query(`
     INSERT INTO users (name, email, "passwordHash", "pinHash", role, "isActive", "failedLoginAttempts")
     VALUES
@@ -36,7 +35,6 @@ async function seed() {
   `, [managerPass, waiterPass, waiterPin, waiterPin2]);
   console.log('Users:', users.map((u: any) => u.name));
 
-  // Suppliers
   const suppliers = await qr.query(`
     INSERT INTO suppliers (name, "contactInfo", address)
     VALUES
@@ -49,7 +47,6 @@ async function seed() {
   const supMap = Object.fromEntries(suppliers.map((s: any) => [s.name, s.id]));
   console.log('Suppliers:', Object.keys(supMap));
 
-  // Categories
   const cats = await qr.query(`
     INSERT INTO categories (name, "sortOrder")
     VALUES
@@ -63,7 +60,6 @@ async function seed() {
   const catMap = Object.fromEntries(cats.map((c: any) => [c.name, c.id]));
   console.log('Categories:', Object.keys(catMap));
 
-  // Ingredients
   const ingredients = await qr.query(`
     INSERT INTO ingredients (name, unit, "pricePerUnit", "currentStock", "minThreshold", "supplierId")
     VALUES
@@ -81,7 +77,6 @@ async function seed() {
   const ingMap = Object.fromEntries(ingredients.map((i: any) => [i.name, i.id]));
   console.log('Ingredients:', Object.keys(ingMap));
 
-  // Dishes
   const dishes = await qr.query(`
     INSERT INTO dishes (name, description, "categoryId", price, status, "foodCost", "foodCostPct")
     VALUES
@@ -96,7 +91,6 @@ async function seed() {
   const dishMap = Object.fromEntries(dishes.map((d: any) => [d.name, d.id]));
   console.log('Dishes:', Object.keys(dishMap));
 
-  // Recipe Items
   await qr.query(`DELETE FROM recipe_items`);
   const recipeData = [
     [dishMap['Caesar Salad'], ingMap['Chicken Breast'], 0.200, 0.180],
@@ -119,7 +113,6 @@ async function seed() {
   }
   console.log('Recipe items:', recipeData.length);
 
-  // Tables
   await qr.query(`
     INSERT INTO tables (number, capacity, status)
     VALUES (1, 4, 'free'), (2, 4, 'free'), (3, 6, 'free'), (4, 2, 'free'), (5, 8, 'free')

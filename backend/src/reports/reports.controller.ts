@@ -1,10 +1,13 @@
 import { Controller, Get, Header, Query, Res } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../entities/user.entity.js';
 import { ReportsService } from './reports.service.js';
 import { ReportPeriodDto } from './dto/reports.dto.js';
 
+@ApiTags('Reports')
+@ApiBearerAuth()
 @Controller('reports')
 @Roles(UserRole.MANAGER)
 export class ReportsController {

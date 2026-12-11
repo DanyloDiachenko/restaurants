@@ -9,6 +9,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { Public } from '../auth/decorators/public.decorator.js';
 import { UserRole } from '../entities/user.entity.js';
@@ -20,11 +21,12 @@ import {
   UpdateDishDto,
 } from './dto/menu.dto.js';
 
+@ApiTags('Menu')
+@ApiBearerAuth()
 @Controller('menu')
 export class MenuController {
   constructor(private readonly menuService: MenuService) {}
 
-  // --- Categories ---
 
   @Get('categories')
   findAllCategories() {
@@ -57,7 +59,6 @@ export class MenuController {
     return this.menuService.removeCategory(id);
   }
 
-  // --- Dishes ---
 
   @Get('dishes')
   findAllDishes(@Query('categoryId') categoryId?: string) {

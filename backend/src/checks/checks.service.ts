@@ -114,7 +114,6 @@ export class ChecksService {
       throw new BadRequestException('Check is already paid');
     }
 
-    // ACID transaction: writeoff stock + close check
     await this.dataSource.transaction(async (manager) => {
       for (const item of check.items) {
         const recipeItems = await manager.find(RecipeItem, {
@@ -154,7 +153,6 @@ export class ChecksService {
       });
     });
 
-    // Check low stock after writeoff (outside transaction for performance)
     for (const item of check.items) {
       const recipeItems = await this.recipeItemsRepo.find({
         where: { dishId: item.dishId },
@@ -196,7 +194,6 @@ export class ChecksService {
     });
   }
 
-  // --- Stop-list ---
 
   async isDishStopListed(dishId: string): Promise<boolean> {
     const recipeItems = await this.recipeItemsRepo.find({
@@ -239,7 +236,6 @@ export class ChecksService {
     return stopList;
   }
 
-  // --- Helpers ---
 
   private async recalcTotal(checkId: string) {
     const items = await this.checkItemsRepo.findBy({ checkId });

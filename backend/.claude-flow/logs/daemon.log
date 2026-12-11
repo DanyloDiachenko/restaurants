@@ -94,3 +94,17 @@
 [2026-12-11T01:09:29.263Z] [INFO] Worker map deferred: Memory too low: 2.2% free
 [2026-12-11T01:09:29.267Z] [INFO] Worker audit deferred: Memory too low: 2.2% free
 [2026-12-11T01:19:29.273Z] [INFO] Worker audit deferred: Memory too low: 0.6% free
+[2026-12-11T01:23:40.782Z] [INFO] Worker consolidate deferred: Memory too low: 0.7% free
+[2026-12-11T01:24:26.292Z] [INFO] Worker testgaps deferred: Memory too low: 1.1% free
+[2026-12-11T01:24:29.271Z] [INFO] Worker optimize deferred: Memory too low: 1.5% free
+[2026-12-11T01:24:29.271Z] [INFO] Worker map deferred: Memory too low: 1.5% free
+[2026-12-11T01:29:29.281Z] [INFO] Worker audit deferred: Memory too low: 1.5% free
+[2026-12-11T01:39:29.279Z] [INFO] Worker optimize deferred: CPU load too high: 11.22
+[2026-12-11T01:39:29.280Z] [INFO] Worker map deferred: CPU load too high: 11.22
+[2026-12-11T01:39:29.287Z] [INFO] Worker audit deferred: CPU load too high: 11.22
+[2026-12-11T01:44:26.304Z] [INFO] Worker testgaps deferred: Memory too low: 0.5% free
+[2026-12-11T01:49:29.293Z] [INFO] Worker audit deferred: Memory too low: 1.7% free
+[2026-12-11T01:53:40.797Z] [INFO] Worker consolidate deferred: Memory too low: 2.8% free
+[2026-12-11T01:54:29.287Z] [INFO] Worker optimize deferred: Memory too low: 1.6% free
+[2026-12-11T01:54:29.288Z] [INFO] Worker map deferred: Memory too low: 1.6% free
+[2026-12-11T01:59:29.303Z] [INFO] Worker audit deferred: Memory too low: 1.8% free

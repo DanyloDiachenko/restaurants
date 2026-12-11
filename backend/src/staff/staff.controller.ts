@@ -8,11 +8,14 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../entities/user.entity.js';
 import { StaffService } from './staff.service.js';
 import { CreateStaffDto, UpdateStaffDto } from './dto/staff.dto.js';
 
+@ApiTags('Staff')
+@ApiBearerAuth()
 @Controller('staff')
 @Roles(UserRole.MANAGER)
 export class StaffController {

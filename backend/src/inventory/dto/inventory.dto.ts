@@ -8,7 +8,6 @@ import {
 } from 'class-validator';
 import { StockMovementType } from '../../entities/stock-movement.entity.js';
 
-// --- Suppliers ---
 
 export class CreateSupplierDto {
   @IsString()
@@ -37,7 +36,6 @@ export class UpdateSupplierDto {
   address?: string;
 }
 
-// --- Ingredients ---
 
 export class CreateIngredientDto {
   @IsString()
@@ -94,7 +92,6 @@ export class UpdateIngredientDto {
   supplierId?: string;
 }
 
-// --- Stock Movements ---
 
 export class CreateStockMovementDto {
   @IsUUID()

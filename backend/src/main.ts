@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule, ObserveInstrument } from './app.module.js';
 
 async function bootstrap() {
@@ -16,6 +17,15 @@ async function bootstrap() {
   );
 
   app.enableCors();
+
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('RestaurantOS API')
+    .setDescription('API веб-застосунку підтримки роботи мережі ресторанів')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
+  const doc = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup('api/docs', app, doc);
 
   await app.listen(process.env.PORT ?? 3000);
 }

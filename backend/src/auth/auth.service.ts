@@ -84,7 +84,6 @@ export class AuthService {
       resetTokenExpiry: expiry,
     });
 
-    // In production: send email with reset link containing token
     return { message: 'If account exists, reset instructions sent', resetToken: token };
   }
 

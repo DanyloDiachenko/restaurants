@@ -8,11 +8,14 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { UserRole } from '../entities/user.entity.js';
 import { TablesService } from './tables.service.js';
 import { CreateTableDto, UpdateTableDto } from './dto/tables.dto.js';
 
+@ApiTags('Tables')
+@ApiBearerAuth()
 @Controller('tables')
 export class TablesController {
   constructor(private readonly tablesService: TablesService) {}
