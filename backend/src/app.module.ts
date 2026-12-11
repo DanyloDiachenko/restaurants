@@ -8,6 +8,12 @@ import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { StaffModule } from './staff/staff.module.js';
 import { ShiftsModule } from './shifts/shifts.module.js';
+import { MenuModule } from './menu/menu.module.js';
+import { InventoryModule } from './inventory/inventory.module.js';
+import { TablesModule } from './tables/tables.module.js';
+import { ChecksModule } from './checks/checks.module.js';
+import { PurchasesModule } from './purchases/purchases.module.js';
+import { ReportsModule } from './reports/reports.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
 import { User } from './entities/user.entity.js';
@@ -56,6 +62,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     StaffModule,
     ShiftsModule,
+    MenuModule,
+    InventoryModule,
+    TablesModule,
+    ChecksModule,
+    PurchasesModule,
+    ReportsModule,
   ],
   controllers: [AppController],
   providers: [

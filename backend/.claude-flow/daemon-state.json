@@ -3,60 +3,74 @@
   "startedAt": "2026-12-10T23:06:42.961Z",
   "workers": {
     "map": {
-      "runCount": 0,
-      "successCount": 0,
+      "runCount": 5,
+      "successCount": 5,
       "failureCount": 0,
-      "averageDurationMs": 0,
+      "averageDurationMs": 4.4,
       "isRunning": false,
-      "nextRun": "2026-12-10T23:06:42.962Z"
+      "nextRun": "2026-12-11T00:21:43.040Z",
+      "lastStartedAt": "2026-12-11T00:06:43.086Z",
+      "lastRun": "2026-12-11T00:06:43.087Z"
     },
     "audit": {
-      "runCount": 0,
-      "successCount": 0,
+      "runCount": 6,
+      "successCount": 6,
       "failureCount": 0,
-      "averageDurationMs": 0,
+      "averageDurationMs": 2.5,
       "isRunning": false,
-      "nextRun": "2026-12-10T23:08:42.962Z"
+      "nextRun": "2026-12-11T00:08:43.013Z",
+      "lastStartedAt": "2026-12-11T00:06:43.088Z",
+      "lastRun": "2026-12-11T00:06:43.088Z"
     },
     "optimize": {
-      "runCount": 0,
-      "successCount": 0,
+      "runCount": 4,
+      "successCount": 4,
       "failureCount": 0,
-      "averageDurationMs": 0,
+      "averageDurationMs": 3.5,
       "isRunning": false,
-      "nextRun": "2026-12-10T23:10:42.962Z"
+      "nextRun": "2026-12-11T00:10:42.997Z",
+      "lastStartedAt": "2026-12-11T00:06:43.087Z",
+      "lastRun": "2026-12-11T00:06:43.088Z"
     },
     "consolidate": {
-      "runCount": 0,
-      "successCount": 0,
+      "runCount": 2,
+      "successCount": 2,
       "failureCount": 0,
-      "averageDurationMs": 0,
+      "averageDurationMs": 8.5,
       "isRunning": false,
-      "nextRun": "2026-12-10T23:12:42.962Z"
+      "nextRun": "2026-12-11T00:12:42.981Z",
+      "lastStartedAt": "2026-12-11T00:06:43.085Z",
+      "lastRun": "2026-12-11T00:06:43.086Z"
     },
     "testgaps": {
-      "runCount": 0,
-      "successCount": 0,
+      "runCount": 3,
+      "successCount": 3,
       "failureCount": 0,
-      "averageDurationMs": 0,
+      "averageDurationMs": 4.666666666666667,
       "isRunning": false,
-      "nextRun": "2026-12-10T23:14:42.962Z"
+      "nextRun": "2026-12-11T00:14:42.996Z",
+      "lastStartedAt": "2026-12-11T00:06:43.086Z",
+      "lastRun": "2026-12-11T00:06:43.087Z"
     },
     "backup": {
-      "runCount": 0,
-      "successCount": 0,
+      "runCount": 1,
+      "successCount": 1,
       "failureCount": 0,
-      "averageDurationMs": 0,
+      "averageDurationMs": 9,
       "isRunning": false,
-      "nextRun": "2026-12-10T23:16:42.962Z"
+      "nextRun": "2026-12-11T23:16:42.970Z",
+      "lastStartedAt": "2026-12-11T00:06:43.067Z",
+      "lastRun": "2026-12-11T00:06:43.076Z"
     },
     "harness": {
-      "runCount": 0,
-      "successCount": 0,
+      "runCount": 1,
+      "successCount": 1,
       "failureCount": 0,
-      "averageDurationMs": 0,
+      "averageDurationMs": 36,
       "isRunning": false,
-      "nextRun": "2026-12-10T23:18:42.962Z"
+      "nextRun": "2026-12-11T05:18:42.969Z",
+      "lastStartedAt": "2026-12-11T00:06:43.069Z",
+      "lastRun": "2026-12-11T00:06:43.105Z"
     },
     "predict": {
       "runCount": 0,
@@ -161,5 +175,5 @@
       }
     ]
   },
-  "savedAt": "2026-12-10T23:06:42.962Z"
+  "savedAt": "2026-12-11T00:06:43.105Z"
 }
